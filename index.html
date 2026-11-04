@@ -11,6 +11,7 @@
 </head>
 <body>
     <header>
+        <canvas id="logo" width="120" height="120">Gurmesa Borana logo</canvas>
         <h1>Gurmesa Borana</h1>
         <img src="images/profile.jpg" alt="Portrait of Gurmesa Borana" title="Gurmesa Borana" width="200" height="200">
         <p>Software Engineering student and aspiring web developer.</p>
@@ -126,6 +127,9 @@
                 <label for="lvl-js">JavaScript</label>
                 <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
             </p>
+
+            <h3>Skills Chart</h3>
+            <canvas id="skillsChart" width="300" height="150">Skills bar chart</canvas>
         </section>
 
         <section id="projects">
@@ -331,5 +335,67 @@ int main() {
         <p>&copy; 2026 Gurmesa Borana. All rights reserved.</p>
         <p>Last updated: <time datetime="2026-11-04">4 November 2026</time></p>
     </footer>
+    <script>
+        // 1. Logo canvas
+        const canvas = document.getElementById('logo');
+        const ctx = canvas.getContext('2d');
+
+        // Blue square background: x, y, width, height
+        ctx.fillStyle = "#1f5fa8";
+        ctx.fillRect(0, 0, 120, 120);
+
+        // White circle: centre x, centre y, radius, start angle, end angle
+        ctx.beginPath();
+        ctx.arc(60, 60, 45, 0, 2 * Math.PI);
+        ctx.fillStyle = "white";
+        ctx.fill();
+
+        // Initials in the middle
+        ctx.fillStyle = "#1f5fa8";
+        ctx.font = "bold 36px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GB", 60, 62);
+
+        // 2. Skills Bar Chart canvas (Your turn)
+        const chart = document.getElementById('skillsChart');
+        if (chart) {
+            const chartCtx = chart.getContext('2d');
+
+            // Baseline
+            chartCtx.strokeStyle = "#cccccc";
+            chartCtx.beginPath();
+            chartCtx.moveTo(15, 120);
+            chartCtx.lineTo(285, 120);
+            chartCtx.stroke();
+
+            const skills = [
+                { name: "HTML", val: 0.8, color: "#1f5fa8" },
+                { name: "Python", val: 0.7, color: "#2b7cd3" },
+                { name: "C++", val: 0.6, color: "#3a8fe6" },
+                { name: "JS", val: 0.2, color: "#e88d38" }
+            ];
+
+            skills.forEach((skill, index) => {
+                const x = 25 + index * 65;
+                const height = skill.val * 100;
+                const y = 120 - height;
+
+                // Draw bar
+                chartCtx.fillStyle = skill.color;
+                chartCtx.fillRect(x, y, 45, height);
+
+                // Draw skill name under bar
+                chartCtx.fillStyle = "#333333";
+                chartCtx.font = "12px Arial";
+                chartCtx.textAlign = "center";
+                chartCtx.textBaseline = "top";
+                chartCtx.fillText(skill.name, x + 22.5, 126);
+
+                // Draw percentage above bar
+                chartCtx.fillText(Math.round(skill.val * 100) + "%", x + 22.5, y - 14);
+            });
+        }
+    </script>
 </body>
 </html>
