@@ -22,7 +22,12 @@ body {
     line-height: 1.6; /* 1.6 × the font size: easier to read */
 }
 
-/* ---------- Typography & Headings ---------- */
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+    line-height: 1.2;
+    font-weight: 600;
+}
+
 h1 {
     color: #1f5fa8; /* hex */
     font-size: 2.5rem; /* 40px */
@@ -36,7 +41,6 @@ h2 {
     font-size: 1.8rem; /* about 29px */
     text-transform: uppercase;
     letter-spacing: 2px;
-    font-weight: 600;
 }
 
 h3 {
@@ -60,4 +64,57 @@ blockquote {
 
 code, pre {
     font-family: 'Courier New', monospace;
+}
+
+/* ---------- Components ---------- */
+.tagline {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #5a6b7d;
+    letter-spacing: 1px;
+}
+
+.btn {
+    background-color: #1f5fa8;
+    color: white;
+    font-family: inherit; /* buttons do not inherit fonts by default */
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: #5a6b7d;
+}
+
+.card {
+    background-color: white;
+}
+
+/* ---------- ID Selector ---------- */
+#contact {
+    background-color: #e8eef6;
+}
+
+/* ---------- Combinators: selecting by position ---------- */
+/* descendant: every link inside the menu */
+nav a {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* child: only paragraphs directly inside a card */
+.card > p {
+    color: #5a6b7d;
+}
+
+/* adjacent sibling: the first paragraph after each section heading */
+h2 + p {
+    font-size: 1.1rem;
+}
+
+/* general sibling: every label after a legend in the same fieldset */
+legend ~ label {
+    font-weight: 600;
 }
