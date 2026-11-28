@@ -9,17 +9,52 @@
    Light    #f4f6f9            (page background)
 */
 
-/* ---------- Base ---------- */
+/* ---------- Reset ---------- */
+* {
+    box-sizing: border-box; /* width includes padding and border */
+}
+
 html {
     font-size: 16px; /* 1rem = 16px everywhere */
 }
 
 body {
+    margin: 0; /* remove browser's default 8px */
     background-color: #f4f6f9;
     color: #22313f; /* hex */
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 1rem;
-    line-height: 1.6; /* 1.6 × the font size: easier to read */
+    line-height: 1.6;
+}
+
+/* ---------- Layout ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 3rem;
+}
+
+/* ---------- Header Elements ---------- */
+#logo,
+header img {
+    display: block;
+    margin: 0 auto 1rem;
+}
+
+header img {
+    border: 4px solid white;
+    border-radius: 50%; /* rounds corners into a circle */
 }
 
 /* ---------- Headings ---------- */
@@ -37,36 +72,100 @@ h1 {
 }
 
 h2 {
-    color: rgb(31, 95, 168); /* the same blue in RGB */
-    font-size: 1.8rem; /* about 29px */
+    color: rgb(31, 95, 168); /* RGB */
+    font-size: 1.8rem;
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h3 {
-    color: hsl(212, 69%, 39%); /* the same blue in HSL */
-    font-size: 1.2rem; /* about 19px */
+    color: hsl(212, 69%, 39%); /* HSL */
+    font-size: 1.2rem;
 }
 
+/* Decorated Headings */
+h2::before {
+    content: "// ";
+    color: hsl(37, 91%, 55%); /* accent orange */
+}
+
+h2 + p::first-line {
+    font-weight: 600;
+}
+
+/* ---------- Links & Navigation ---------- */
 a {
     color: #1f5fa8;
-    text-decoration: none; /* removes the underline */
+    text-decoration: none;
 }
 
-mark {
-    background-color: rgba(245, 166, 35, 0.35); /* see-through orange */
+nav a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border: 2px solid #1f5fa8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
-blockquote {
-    font-size: 1.2em; /* 1.2 × the size of its parent */
-    font-style: italic;
+/* Link states (LoVe HAte) */
+a:link { color: #1f5fa8; }
+a:visited { color: #6a3fa0; }
+a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
+a:active { color: #b03a2e; }
+
+/* Link icons */
+a[href^="https"]::after { content: " ↗"; }
+a[href^="mailto"]::before { content: "✉ "; }
+a[href^="tel"]::before { content: "☎ "; }
+a[download]::before { content: "📄 "; }
+main a[href$=".html"]::after { content: " →"; }
+
+/* ---------- Sections, Aside, Cards ---------- */
+section,
+aside {
+    margin: 2rem 0;
+    padding: 1.5rem;
 }
 
-code, pre {
-    font-family: 'Courier New', monospace;
+aside {
+    border-left: 6px solid hsl(37, 91%, 55%);
 }
 
-/* ---------- Components ---------- */
+#contact {
+    background-color: #e8eef6;
+}
+
+.card {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid #d5dde8;
+    border-left: 4px solid hsl(37, 91%, 55%); /* Your turn: accent border */
+}
+
+.card:hover {
+    background-color: #fcfdfe;
+}
+
+.card > p {
+    color: #5a6b7d;
+}
+
+.card img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+iframe {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- Components & Buttons ---------- */
 .tagline {
     text-align: center;
     font-size: 1.2rem;
@@ -77,49 +176,66 @@ code, pre {
 .btn {
     background-color: #1f5fa8;
     color: white;
-    font-family: inherit; /* buttons do not inherit fonts by default */
+    font-family: inherit;
     font-size: 1rem;
     border: none;
     cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    margin: 0.5rem 0.25rem 0 0;
+}
+
+[class*="btn"] {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background-color: #174a84;
 }
 
 .btn-secondary {
     background-color: #5a6b7d;
 }
 
-.card {
-    background-color: white;
+.btn-secondary:hover {
+    background-color: #445566;
 }
 
-/* ---------- ID Selector ---------- */
-#contact {
-    background-color: #e8eef6;
+/* ---------- Text & Inline Elements ---------- */
+mark {
+    background-color: rgba(245, 166, 35, 0.35);
 }
 
-/* ---------- Combinators: selecting by position ---------- */
-/* descendant: every link inside the menu */
-nav a {
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.9rem;
+blockquote {
+    font-size: 1.2em;
+    font-style: italic;
 }
 
-/* child: only paragraphs directly inside a card */
-.card > p {
-    color: #5a6b7d;
+code, pre {
+    font-family: 'Courier New', monospace;
 }
 
-/* adjacent sibling: the first paragraph after each section heading */
-h2 + p {
-    font-size: 1.1rem;
+abbr[title] {
+    cursor: help;
+    text-decoration: underline dotted;
 }
 
-/* general sibling: every label after a legend in the same fieldset */
+/* ---------- Form Elements ---------- */
+fieldset {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 2px solid #d5dde8;
+}
+
 legend ~ label {
     font-weight: 600;
 }
 
-/* ---------- Forms ---------- */
+label[for^="lvl"] {
+    display: inline-block;
+    width: 7rem;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="number"],
@@ -129,77 +245,36 @@ textarea {
     border: 2px solid #1f5fa8;
     font-family: inherit;
     font-size: 1rem;
+    padding: 0.4rem;
 }
 
-abbr[title] {
-    cursor: help;
-    text-decoration: underline dotted;
+/* ---------- Tables ---------- */
+table {
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: white;
 }
 
-[class*="btn"] {
-    text-transform: uppercase;
-    letter-spacing: 1px;
+th,
+td {
+    border: 1px solid #c5d0de;
+    padding: 0.5rem 0.75rem;
 }
 
-/* ---------- Link icons ---------- */
-a[href^="https"]::after {
-    content: " ↗"; /* leaves this site */
-}
-
-a[href^="mailto"]::before {
-    content: "✉ ";
-}
-
-a[href^="tel"]::before {
-    content: "☎ ";
-}
-
-a[download]::before {
-    content: "📄 ";
-}
-
-/* Your turn: internal page links */
-main a[href$=".html"]::after {
-    content: " →";
-}
-
-/* ---------- Decorated Headings & Pseudo-elements ---------- */
-h2::before {
-    content: "// ";
-    color: hsl(37, 91%, 55%); /* accent orange */
-}
-
-h2 + p::first-line {
+caption {
     font-weight: 600;
+    padding: 0.5rem;
 }
 
-/* ---------- Link states (LoVe HAte) ---------- */
-a:link { color: #1f5fa8; }
-a:visited { color: #6a3fa0; }
-a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
-a:active { color: #b03a2e; }
-
-/* ---------- Button & Card Hover ---------- */
-.btn:hover {
-    background-color: #174a84; /* darker blue */
+tbody tr:nth-child(even) {
+    background-color: #eef2f7;
 }
 
-.btn-secondary:hover {
-    background-color: #445566;
-}
-
-/* Your turn: card hover effect */
-.card:hover {
-    background-color: #fcfdfe;
-}
-
-/* ---------- Structural Pseudo-classes ---------- */
-/* first step of every ordered list */
+/* ---------- Lists ---------- */
 ol li:first-child {
     font-weight: 600;
 }
 
-/* striped table rows */
-tbody tr:nth-child(even) {
-    background-color: #eef2f7;
+ul ul {
+    list-style-type: square;
 }
