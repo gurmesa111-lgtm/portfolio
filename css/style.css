@@ -524,3 +524,95 @@ dt {
 dd {
     margin-left: 0;
 }
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+    max-width: 100%; /* never wider than its container */
+    height: auto;
+}
+
+fieldset {
+    min-width: 0; /* fieldsets refuse to shrink by default */
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto; /* the table scrolls inside its own box */
+}
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    section,
+    aside {
+        padding: 1rem;
+    }
+
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #6ea8ff; /* lighter blue reads better on dark */
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
+
+    mark {
+        color: var(--text);
+    }
+}
+
+/* Your turn: touch-friendly target size */
+@media (pointer: coarse) {
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
+}
