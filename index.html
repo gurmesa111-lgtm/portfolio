@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
-    <header>
+    <header id="top">
         <canvas id="logo" width="120" height="120">Gurmesa Borana logo</canvas>
         <h1>Gurmesa Borana</h1>
         <img src="images/profile.jpg" alt="Portrait of Gurmesa Borana" title="Gurmesa Borana" width="200" height="200">
@@ -24,15 +24,15 @@
             <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my <abbr title="Curriculum Vitae">CV</abbr></a>.</p>
             <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
         </dialog>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="projects.html">All Projects</a>
-        </nav>
     </header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="projects.html">All Projects</a>
+    </nav>
 
     <main>
         <section id="about">
@@ -149,7 +149,7 @@
             </article>
 
             <article class="card">
-                <h3>Text based RPG Game</h3>
+                <h3>Text based RPG Game <span class="badge">New</span></h3>
                 <img src="images/project-rpg.png" alt="Screenshot of the RPG game showing a hero fighting a goblin" width="400" height="250">
                 <p>A text-based role-playing game where a hero fights monsters using attack, defend and potion commands.</p>
             </article>
@@ -400,5 +400,6 @@ int main() {
             });
         }
     </script>
+    <a href="#top" class="back-to-top">&uarr; Top</a>
 </body>
 </html>
